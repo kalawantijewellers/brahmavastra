@@ -18,6 +18,8 @@ export default async function AdminOrderDetail({ params }: { params: { id: strin
       events: { orderBy: { createdAt: "asc" } },
       returns: { orderBy: { createdAt: "desc" } },
       customer: { select: { email: true, name: true } },
+      customer: { select: { email: true, name: true } },
+      coupon: { select: { code: true } },
     },
   });
   if (!order) notFound();
@@ -49,7 +51,7 @@ export default async function AdminOrderDetail({ params }: { params: { id: strin
           </table>
           <dl className="ml-auto mt-4 max-w-xs space-y-1.5 text-sm">
             <div className="flex justify-between"><dt>Subtotal</dt><dd>{inr(order.subtotal)}</dd></div>
-            {order.discount > 0 && <div className="flex justify-between text-copper"><dt>Discount {order.couponCode && `(${order.couponCode})`}</dt><dd>− {inr(order.discount)}</dd></div>}
+            {order.discount > 0 && <div className="flex justify-between text-copper"><dt>Discount {order.coupon && `(${order.coupon.code})`}</dt><dd>− {inr(order.discount)}</dd></div>}
             <div className="flex justify-between"><dt>Shipping</dt><dd>{order.shippingFee === 0 ? "Free" : inr(order.shippingFee)}</dd></div>
             <div className="flex justify-between text-clay"><dt>Included GST</dt><dd>{inr(order.tax)}</dd></div>
             <div className="flex justify-between border-t border-ink/10 pt-2 font-display text-lg"><dt>Total</dt><dd>{inr(order.total)}</dd></div>

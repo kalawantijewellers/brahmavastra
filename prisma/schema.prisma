@@ -1,0 +1,417 @@
+// BrahmaVastra — database schema
+// SQLite in development. For production, change provider to "postgresql"
+// and set DATABASE_URL accordingly; the schema is Postgres-compatible.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────── Auth & people ───────────────────────────
+
+model Customer {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  phone         String?
+  name          String
+  passwordHash  String
+  emailVerified Boolean   @default(false)
+  isBlocked     Boolean   @default(false)
+  tags          String    @default("") // comma-separated
+  notes         String    @default("")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  addresses Address[]
+  orders    Order[]
+  wishlist  WishlistItem[]
+  reviews   Review[]
+  sessions  Session[]
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         String    @default("SUPER_ADMIN") // SUPER_ADMIN | PRODUCT_MANAGER | INVENTORY_MANAGER | ORDER_MANAGER | CUSTOMER_SUPPORT | CONTENT_MANAGER | MARKETING_MANAGER
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  auditLogs    AuditLog[]
+}
+
+model Session {
+  id         String     @id @default(cuid())
+  token      String     @unique
+  kind       String // "customer" | "admin"
+  customerId String?
+  adminId    String?
+  expiresAt  DateTime
+  createdAt  DateTime   @default(now())
+  customer   Customer?  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  admin      AdminUser? @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+}
+
+model Address {
+  id         String   @id @default(cuid())
+  customerId String
+  label      String   @default("Home")
+  name       String
+  phone      String
+  line1      String
+  line2      String   @default("")
+  city       String
+  state      String
+  pincode    String
+  country    String   @default("India")
+  isDefault  Boolean  @default(false)
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String    @id @default(cuid())
+  adminId   String?
+  action    String
+  entity    String
+  entityId  String    @default("")
+  detail    String    @default("")
+  createdAt DateTime  @default(now())
+  admin     AdminUser? @relation(fields: [adminId], references: [id])
+
+  @@index([createdAt])
+}
+
+// ─────────────────────────── Catalogue ───────────────────────────
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String     @default("")
+  image       String     @default("")
+  banner      String     @default("")
+  seoTitle    String     @default("")
+  seoDesc     String     @default("")
+  sortOrder   Int        @default(0)
+  isActive    Boolean    @default(true)
+  parentId    String?
+  parent      Category?  @relation("Subcategories", fields: [parentId], references: [id])
+  children    Category[] @relation("Subcategories")
+  products    Product[]
+}
+
+model Collection {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String    @default("")
+  banner      String    @default("")
+  isFeatured  Boolean   @default(false)
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  products    ProductCollection[]
+}
+
+model ProductCollection {
+  productId    String
+  collectionId String
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@id([productId, collectionId])
+}
+
+model SizeChart {
+  id       String             @id @default(cuid())
+  name     String // e.g. "Shirts — Regular Fit"
+  garment  String // "TOP" | "BOTTOM" | "CUSTOM"
+  fields   MeasurementField[]
+  products Product[]
+}
+
+model MeasurementField {
+  id          String             @id @default(cuid())
+  sizeChartId String
+  name        String // e.g. "Chest", "Front rise"
+  unit        String             @default("cm")
+  sortOrder   Int                @default(0)
+  sizeChart   SizeChart          @relation(fields: [sizeChartId], references: [id], onDelete: Cascade)
+  values      MeasurementValue[]
+}
+
+model MeasurementValue {
+  id      String           @id @default(cuid())
+  fieldId String
+  size    String // "S", "M", "32"...
+  value   Float
+  field   MeasurementField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@unique([fieldId, size])
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String   @unique
+  sku           String   @unique
+  barcode       String   @default("")
+  shortDesc     String   @default("")
+  description   String   @default("")
+  categoryId    String
+  brand         String   @default("BrahmaVastra")
+  price         Int // paise
+  salePrice     Int? // paise
+  costPrice     Int      @default(0)
+  taxRate       Float    @default(5) // GST %
+  hsnCode       String   @default("6205")
+  // garment attributes
+  fabric        String   @default("")
+  composition   String   @default("")
+  gsm           Int?
+  fit           String   @default("")
+  pattern       String   @default("")
+  sleeve        String   @default("")
+  collar        String   @default("")
+  waistType     String   @default("")
+  stretch       String   @default("")
+  transparency  String   @default("")
+  occasion      String   @default("")
+  washCare      String   @default("Machine wash cold")
+  origin        String   @default("India")
+  weightGrams   Int      @default(350)
+  // merchandising
+  isNewArrival  Boolean  @default(false)
+  isBestSeller  Boolean  @default(false)
+  badge         String   @default("")
+  status        String   @default("PUBLISHED") // DRAFT | SCHEDULED | PUBLISHED | ARCHIVED
+  publishAt     DateTime?
+  lowStockAt    Int      @default(5)
+  // seo
+  seoTitle      String   @default("")
+  seoDesc       String   @default("")
+  seoKeywords   String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
+
+  sizeChartId String?
+  sizeChart   SizeChart? @relation(fields: [sizeChartId], references: [id])
+  category    Category   @relation(fields: [categoryId], references: [id])
+  images      ProductImage[]
+  variants    Variant[]
+  reviews     Review[]
+  collections ProductCollection[]
+  faqs        ProductFaq[]
+
+  @@index([status, categoryId])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  alt       String  @default("")
+  kind      String  @default("front") // front | back | closeup | video
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductFaq {
+  id        String  @id @default(cuid())
+  productId String
+  question  String
+  answer    String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Variant {
+  id            String  @id @default(cuid())
+  productId     String
+  sku           String  @unique
+  color         String
+  colorHex      String  @default("#161210")
+  size          String
+  priceOverride Int?
+  stock         Int     @default(0)
+  reserved      Int     @default(0)
+  isActive      Boolean @default(true)
+  product       Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems    OrderItem[]
+  movements     InventoryMovement[]
+  wishlist      WishlistItem[]
+
+  @@unique([productId, color, size])
+}
+
+model InventoryMovement {
+  id        String   @id @default(cuid())
+  variantId String
+  change    Int // +/- quantity
+  reason    String // ORDER | CANCEL | RETURN | RESTOCK | DAMAGE | ADJUSTMENT
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  variant   Variant  @relation(fields: [variantId], references: [id], onDelete: Cascade)
+}
+
+// ─────────────────────────── Commerce ───────────────────────────
+
+model WishlistItem {
+  id         String   @id @default(cuid())
+  customerId String
+  variantId  String
+  createdAt  DateTime @default(now())
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  variant    Variant  @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, variantId])
+}
+
+model Coupon {
+  id            String    @id @default(cuid())
+  code          String    @unique
+  kind          String // PERCENT | FIXED | FREE_SHIPPING
+  value         Int // percent or paise
+  minOrder      Int       @default(0) // paise
+  maxDiscount   Int? // paise cap for percent coupons
+  usageLimit    Int? // total uses
+  perCustomer   Int       @default(1)
+  usedCount     Int       @default(0)
+  firstOrderOnly Boolean  @default(false)
+  startsAt      DateTime?
+  endsAt        DateTime?
+  isActive      Boolean   @default(true)
+  orders        Order[]
+}
+
+model Order {
+  id             String    @id @default(cuid())
+  number         String    @unique // BV-2026-000123
+  customerId     String?
+  guestEmail     String    @default("")
+  guestName      String    @default("")
+  guestPhone     String    @default("")
+  status         String    @default("PLACED") // PLACED PAYMENT_CONFIRMED PROCESSING PACKED SHIPPED OUT_FOR_DELIVERY DELIVERED CANCELLED RETURN_REQUESTED RETURNED REFUND_INITIATED REFUND_COMPLETED
+  paymentMethod  String // COD | RAZORPAY | STRIPE
+  paymentStatus  String    @default("PENDING") // PENDING | PAID | FAILED | REFUNDED
+  paymentRef     String    @default("")
+  subtotal       Int
+  discount       Int       @default(0)
+  couponId       String?
+  shippingFee    Int       @default(0)
+  tax            Int       @default(0)
+  total          Int
+  shippingName   String
+  shippingPhone  String
+  shippingLine1  String
+  shippingLine2  String    @default("")
+  shippingCity   String
+  shippingState  String
+  shippingPin    String
+  courier        String    @default("")
+  trackingNumber String    @default("")
+  trackingUrl    String    @default("")
+  orderNote      String    @default("")
+  giftMessage    String    @default("")
+  internalNote   String    @default("")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  customer Customer?    @relation(fields: [customerId], references: [id])
+  coupon   Coupon?      @relation(fields: [couponId], references: [id])
+  items    OrderItem[]
+  events   OrderEvent[]
+  returns  ReturnRequest[]
+
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  variantId   String
+  productName String
+  color       String
+  size        String
+  sku         String
+  unitPrice   Int
+  quantity    Int
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant     Variant @relation(fields: [variantId], references: [id])
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  status    String
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model ReturnRequest {
+  id        String   @id @default(cuid())
+  orderId   String
+  kind      String // RETURN | EXCHANGE
+  reason    String
+  detail    String   @default("")
+  images    String   @default("") // comma-separated urls
+  status    String   @default("REQUESTED") // REQUESTED APPROVED REJECTED PICKUP_SCHEDULED RECEIVED INSPECTED REFUND_APPROVED EXCHANGE_DISPATCHED CLOSED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  productId  String
+  customerId String?
+  name       String
+  rating     Int
+  title      String   @default("")
+  body       String
+  images     String   @default("")
+  isVerified Boolean  @default(false)
+  isApproved Boolean  @default(false)
+  isFeatured Boolean  @default(false)
+  reply      String   @default("")
+  createdAt  DateTime @default(now())
+  product    Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customer   Customer? @relation(fields: [customerId], references: [id])
+}
+
+// ─────────────────────────── Content & settings ───────────────────────────
+
+model Banner {
+  id        String  @id @default(cuid())
+  headline  String
+  subline   String  @default("")
+  ctaLabel  String  @default("Shop now")
+  ctaHref   String  @default("/shop")
+  image     String  @default("")
+  video     String  @default("")
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+model AbandonedCart {
+  id        String   @id @default(cuid())
+  email     String
+  payload   String // JSON snapshot of cart
+  createdAt DateTime @default(now())
+  recovered Boolean  @default(false)
+}

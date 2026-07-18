@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Rajpath Trouser">
+  <rect width="900" height="900" fill="#0a0a0a"/>
+  <rect x="30" y="30" width="840" height="840" fill="none" stroke="#8f8f8f" stroke-width="1.5" stroke-dasharray="3 12" opacity="0.5"/>
+  <g transform="translate(0,-90)">
+    <g transform="translate(450,560)">
+      <path d="M-130,-260 L130,-260 L150,260 L40,260 L5,-80 L-5,-80 L-40,260 L-150,260 Z"
+        fill="#2c2c2c" stroke="#f2f2f2" stroke-width="3"/>
+      <line x1="-130" y1="-210" x2="130" y2="-210" stroke="#f2f2f2" stroke-width="3"/>
+    </g></g>
+  <text x="450" y="790" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="40" letter-spacing="8" fill="#f2f2f2">RAJPATH TROUSER</text>
+  <text x="450" y="838" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" letter-spacing="6" fill="#8f8f8f">BRAHMAVASTRA</text>
+</svg>

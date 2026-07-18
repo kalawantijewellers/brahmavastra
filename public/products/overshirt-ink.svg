@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Sahyadri Overshirt">
+  <rect width="900" height="900" fill="#0a0a0a"/>
+  <rect x="30" y="30" width="840" height="840" fill="none" stroke="#8f8f8f" stroke-width="1.5" stroke-dasharray="3 12" opacity="0.5"/>
+  <g transform="translate(0,-90)">
+    <g transform="translate(450,560)">
+      <path d="M-170,-190 L-70,-230 L0,-190 L70,-230 L170,-190 L200,-60 L130,-30 L130,240 L-130,240 L-130,-30 L-200,-60 Z"
+        fill="#1c1c1c" stroke="#ff5f56" stroke-width="3"/>
+      <path d="M-70,-230 L0,-150 L70,-230" fill="none" stroke="#ff5f56" stroke-width="3"/>
+      <line x1="0" y1="-150" x2="0" y2="230" stroke="#ff5f56" stroke-width="2" stroke-dasharray="2 10"/>
+      <circle cx="0" cy="-90" r="5" fill="#ff5f56"/><circle cx="0" cy="-20" r="5" fill="#ff5f56"/>
+      <circle cx="0" cy="50" r="5" fill="#ff5f56"/><circle cx="0" cy="120" r="5" fill="#ff5f56"/>
+    </g></g>
+  <text x="450" y="790" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="40" letter-spacing="8" fill="#f2f2f2">SAHYADRI OVERSHIRT</text>
+  <text x="450" y="838" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" letter-spacing="6" fill="#8f8f8f">BRAHMAVASTRA</text>
+</svg>

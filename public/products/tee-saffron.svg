@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Kesar Tee">
+  <rect width="900" height="900" fill="#0a0a0a"/>
+  <rect x="30" y="30" width="840" height="840" fill="none" stroke="#8f8f8f" stroke-width="1.5" stroke-dasharray="3 12" opacity="0.5"/>
+  <g transform="translate(0,-90)">
+    <g transform="translate(450,560)">
+      <path d="M-150,-200 L-60,-240 Q0,-210 60,-240 L150,-200 L210,-100 L130,-60 L130,230 L-130,230 L-130,-60 L-210,-100 Z"
+        fill="#b46bff" stroke="#0a0a0a" stroke-width="3"/>
+      <path d="M-60,-240 Q0,-180 60,-240" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+    </g></g>
+  <text x="450" y="790" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="40" letter-spacing="8" fill="#f2f2f2">KESAR TEE</text>
+  <text x="450" y="838" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" letter-spacing="6" fill="#8f8f8f">BRAHMAVASTRA</text>
+</svg>

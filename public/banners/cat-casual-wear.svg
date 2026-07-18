@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="casual ">
+  <rect width="800" height="800" fill="#141414"/>
+  <rect x="28" y="28" width="744" height="744" fill="none" stroke="#b46bff" stroke-width="1.5" stroke-dasharray="3 12" opacity="0.5"/>
+  <circle cx="400" cy="360" r="180" fill="none" stroke="#b46bff" stroke-width="1.5" opacity="0.35"/>
+  <circle cx="400" cy="360" r="120" fill="none" stroke="#b46bff" stroke-width="1.5" opacity="0.35"/>
+  <text x="400" y="660" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="46" letter-spacing="10" fill="#f2f2f2">CASUAL </text>
+</svg>

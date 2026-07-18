@@ -32,7 +32,7 @@ export async function cancelOrderAction(orderId: string): Promise<{ error?: stri
   return {};
 }
 
-export async function requestReturnAction(_prev: { error?: string; ok?: boolean }, formData: FormData) {
+export async function requestReturnAction(_prev: { error?: string; ok?: boolean }, formData: FormData): Promise<{ error?: string; ok?: boolean }> {
   const orderId = String(formData.get("orderId"));
   const order = await ownOrder(orderId);
   if (!order) return { error: "Order not found." };
@@ -52,7 +52,7 @@ export async function requestReturnAction(_prev: { error?: string; ok?: boolean 
   return { ok: true };
 }
 
-export async function submitReviewAction(_prev: { error?: string; ok?: boolean }, formData: FormData) {
+export async function submitReviewAction(_prev: { error?: string; ok?: boolean }, formData: FormData): Promise<{ error?: string; ok?: boolean }>  {
   const customer = await getCustomer();
   const productId = String(formData.get("productId"));
   const rating = parseInt(String(formData.get("rating")), 10);

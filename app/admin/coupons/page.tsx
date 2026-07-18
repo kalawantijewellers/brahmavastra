@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminCoupons() {
   await requireAdminPage();
-  const coupons = await db.coupon.findMany({ orderBy: { createdAt: "desc" } });
+  const coupons = await db.coupon.findMany({ orderBy: { code: "asc" } });
 
   return (
     <div>

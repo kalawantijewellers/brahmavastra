@@ -18,7 +18,6 @@ export default async function AdminOrderDetail({ params }: { params: { id: strin
       events: { orderBy: { createdAt: "asc" } },
       returns: { orderBy: { createdAt: "desc" } },
       customer: { select: { email: true, name: true } },
-      customer: { select: { email: true, name: true } },
       coupon: { select: { code: true } },
     },
   });

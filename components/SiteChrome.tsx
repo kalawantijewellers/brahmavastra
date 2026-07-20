@@ -1,6 +1,10 @@
 import Link from "next/link";
 
 export function Footer({ whatsapp, address, email }: { whatsapp: string; address: string; email: string }) {
+  const normalizedWhatsapp = (whatsapp || "9604702824").replace(/^\+?91/, "").replace(/\D/g, "");
+  const waNumber = normalizedWhatsapp.startsWith("91") ? normalizedWhatsapp : `91${normalizedWhatsapp}`;
+  const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent("Namaste, I have a question about BrahmaVastra")}`;
+
   return (
     <footer className="relative border-t border-ink/10 bg-ivory text-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4 lg:px-8">
@@ -23,7 +27,7 @@ export function Footer({ whatsapp, address, email }: { whatsapp: string; address
         © {new Date().getFullYear()} BrahmaVastra · Made in India · {email}
       </div>
       <a
-        href={`https://wa.me/${whatsapp}?text=Namaste%2C%20I%20have%20a%20question%20about%20BrahmaVastra`}
+        href={waLink}
         target="_blank" rel="noopener noreferrer"
         className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#1f8a5b] text-[#fff] shadow-lg transition-transform hover:scale-105"
         aria-label="Chat with us on WhatsApp"

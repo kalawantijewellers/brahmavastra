@@ -1,8 +1,9 @@
 import Link from "next/link";
 
 export function Footer({ whatsapp, address, email }: { whatsapp: string; address: string; email: string }) {
-  const normalizedWhatsapp = (whatsapp || "9604702824").replace(/^\+?91/, "").replace(/\D/g, "");
-  const waNumber = normalizedWhatsapp.startsWith("91") ? normalizedWhatsapp : `91${normalizedWhatsapp}`;
+  const rawWhatsapp = whatsapp || "9604702824";
+  const normalizedWhatsapp = rawWhatsapp.replace(/^\+?91/, "").replace(/\D/g, "");
+  const waNumber = normalizedWhatsapp.startsWith("91") ? normalizedWhatsapp : `91${normalizedWhatsapp || "9604702824"}`;
   const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent("Namaste, I have a question about BrahmaVastra")}`;
 
   return (

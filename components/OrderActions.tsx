@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { useFormState } from "react-dom";
 import { cancelOrderAction, requestReturnAction } from "@/app/actions/orders";
 import { FormButton } from "./FormButton";
 
 export function CancelOrder({ orderId }: { orderId: string }) {
+  const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
@@ -21,7 +23,11 @@ export function CancelOrder({ orderId }: { orderId: string }) {
         <button disabled={pending} className="btn-ink disabled:opacity-50"
           onClick={() => start(async () => {
             const r = await cancelOrderAction(orderId);
-            if (r.error) setError(r.error);
+            if (r.error) {
+              setError(r.error);
+            } else {
+              router.refresh();
+            }
           })}>
           {pending ? "Cancelling…" : "Yes, cancel order"}
         </button>
@@ -32,8 +38,13 @@ export function CancelOrder({ orderId }: { orderId: string }) {
 }
 
 export function ReturnRequestForm({ orderId }: { orderId: string }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [state, action] = useFormState(requestReturnAction, {});
+
+  useEffect(() => {
+    if (state.ok) router.refresh();
+  }, [router, state.ok]);
 
   if (state.ok) return <p role="status" className="border border-copper/40 bg-sand p-4 text-sm">Return request received — we'll review it within 24 hours.</p>;
   if (!open) return <button onClick={() => setOpen(true)} className="btn-ghost w-full">Request return / exchange</button>;

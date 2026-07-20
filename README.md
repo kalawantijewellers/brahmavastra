@@ -18,7 +18,7 @@ npm run dev                 # http://localhost:3000
 That's it. The seed creates 8 products with variants, categories, size charts, banners, coupons and reviews.
 
 **Admin panel:** http://localhost:3000/admin
-**Login:** `admin@brahmavastra.in` / `Brahma@2026`
+**Login:** `admin@brahmavastra.in`
 ⚠️ **Change this password before going live** (create a new admin in Prisma Studio: `npm run db:studio`, or update the hash).
 
 **Test coupons:** `WELCOME10` (10% off first order), `FREESHIP` (free shipping over ₹1,499).

@@ -14,7 +14,6 @@ export default async function AdminLoginPage() {
         <h1 className="display mt-1 text-center text-2xl">Admin panel</h1>
         <div className="stitch my-6" />
         <AdminLoginForm />
-        <p className="mt-6 text-center text-xs text-clay">Seeded login: admin@brahmavastra.in / Brahma@2026 — change it before going live.</p>
       </div>
     </div>
   );

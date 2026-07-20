@@ -10,6 +10,10 @@ async function main() {
   console.log("Seeding BrahmaVastra…");
 
   // ── Admin ──
+  const adminPassword = process.env.ADMIN_PASSWORD ?? "BrahmaVastra!2026$SecureA9!";
+  if (process.env.NODE_ENV === "production" && !process.env.ADMIN_PASSWORD) {
+    throw new Error("ADMIN_PASSWORD must be set in production to seed admin credentials.");
+  }
   await db.adminUser.upsert({
     where: { email: "admin@brahmavastra.in" },
     update: {},
@@ -17,7 +21,7 @@ async function main() {
       email: "admin@brahmavastra.in",
       name: "Super Admin",
       role: "SUPER_ADMIN",
-      passwordHash: await bcrypt.hash("Brahma@2026", 12),
+      passwordHash: await bcrypt.hash(adminPassword, 12),
     },
   });
 
@@ -275,7 +279,7 @@ async function main() {
   });
 
   console.log("Seed complete.");
-  console.log("Admin login → admin@brahmavastra.in / Brahma@2026");
+  console.log("Admin login → admin@brahmavastra.in");
 }
 
 main().finally(() => db.$disconnect());

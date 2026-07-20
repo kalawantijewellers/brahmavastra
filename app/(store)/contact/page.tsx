@@ -6,7 +6,7 @@ export const metadata = { title: "Contact us" };
 export default async function ContactPage() {
   const [email, whatsapp, address] = await Promise.all([
     getSetting("supportEmail", "care@brahmavastra.in"),
-    getSetting("whatsapp"),
+    getSetting("whatsapp", "9604702824"),
     getSetting("storeAddress"),
   ]);
   return (

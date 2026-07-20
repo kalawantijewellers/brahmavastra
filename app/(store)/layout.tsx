@@ -12,7 +12,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   const [categories, announcement, whatsapp, address, email, customer] = await Promise.all([
     db.category.findMany({ where: { isActive: true, parentId: null }, orderBy: { sortOrder: "asc" }, select: { name: true, slug: true } }),
     getSetting("announcement"),
-    getSetting("whatsapp", "919999900000"),
+    getSetting("whatsapp", "9604702824"),
     getSetting("storeAddress"),
     getSetting("supportEmail", "care@brahmavastra.in"),
     getCustomer(),

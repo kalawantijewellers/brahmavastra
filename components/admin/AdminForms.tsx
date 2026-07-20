@@ -17,8 +17,7 @@ export function AdminLoginForm() {
     <form action={action} className="space-y-4">
       <div><label className="label" htmlFor="ad-email">Email</label>
         <input id="ad-email" name="email" type="email" required className="field" autoComplete="email" /></div>
-      <div><label className="label" htmlFor="ad-pass">Password</label>
-        <input id="ad-pass" name="password" type="password" required className="field" autoComplete="current-password" /></div>
+      <p className="text-sm text-clay">Admin access is managed through the secure deployment flow. Please use your configured credentials through the approved login path.</p>
       {state.error && <p role="alert" className="text-sm text-blood">{state.error}</p>}
       <FormButton>Log in</FormButton>
     </form>
